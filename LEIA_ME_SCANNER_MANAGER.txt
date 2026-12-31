@@ -1,0 +1,34 @@
+Scanner Manager integrado - Windows / HP Color LaserJet Pro MFP 4303
+
+Arquivos do pacote:
+- scanner_manager_integrado.py: interface grafica principal
+- wia_adf_duplex_todas.py: captura WIA 2.0 nativa, multipagina duplex
+- wia_adf_duplex_jpeg.py: propriedades WIA nativas
+- teste_queryinterface_digitalizar.py: interfaces COM e deteccao
+
+Instalar bibliotecas (sem compilador C++):
+  py -m pip install --user PySide6 Pillow comtypes pywin32 zeroconf requests
+
+Iniciar:
+  py scanner_manager_integrado.py
+
+Na interface:
+1. Detectar scanners.
+2. Selecionar "HP Color LaserJet Pro MFP 4303 [76E663] (2)" (WIA).
+3. Escolher Origem: Alimentador.
+4. Marcar "Frente e verso (ADF nativo HP)".
+5. Clicar Digitalizar. O ADF continua ate esvaziar.
+6. Conferir miniaturas, excluir ou reordenar se necessario.
+7. Clicar "Salvar PDF multipagina" e escolher nome/caminho.
+
+IMPORTANTE:
+- A rota nativa e ativada para o dispositivo WIA eSCL da HP 4303.
+- O limite de paginas da interface vale somente para o modo legado.
+- O DPI/cor na rota nativa permanecem nos valores do driver. A selecao
+  visual de DPI/cor nao e aplicada nessa rota nesta versao.
+- A ordem das imagens no PDF segue a lista de paginas na interface.
+- O cancelamento nativo e solicitado via callback e depende do driver.
+- Testado sintaticamente; a integracao GUI precisa ser validada no Windows.
+
+CORRECAO PERMISSION DENIED: stream JPEG agora usa STGM_SHARE_DENY_NONE;
+a GUI aguarda ate 3 segundos por arquivo quando necessario.
